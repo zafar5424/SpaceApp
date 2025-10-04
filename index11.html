@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Biology Data</title>
+<style>
+/* Reset and base styles */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+background: linear-gradient(135deg, #0b0b2b, #1a1a40);
+color: #e0e0ff;
+min-height: 100vh;
+padding-top: 70px;
+overflow-x: hidden;
+position: relative;
+}
+
+/* Deep space background with nebula */
+body::before {
+content: '';
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: url('https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+background-size: cover;
+background-position: center;
+opacity: 0.3;
+z-index: -3;
+}
+
+/* Animated stars background */
+.stars {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: -2;
+pointer-events: none;
+}
+
+.star {
+position: absolute;
+background: white;
+border-radius: 50%;
+animation: twinkle var(--duration, 5s) infinite ease-in-out;
+opacity: var(--opacity, 0.7);
+}
+
+/* Constellation lines */
+.constellation {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: -1;
+pointer-events: none;
+}
+
+.constellation-line {
+position: absolute;
+height: 1px;
+background: linear-gradient(90deg, transparent, rgba(79, 172, 254, 0.3), transparent);
+transform-origin: left center;
+animation: pulseLine 4s infinite ease-in-out;
+}
+
+@keyframes pulseLine {
+0%, 100% { opacity: 0.1; }
+50% { opacity: 0.4; }
+}
+
+@keyframes twinkle {
+0%, 100% { opacity: 0.2; }
+50% { opacity: var(--opacity, 0.7); }
+}
+
+/* Header styles */
+header {
+position: fixed;
+top: 0;
+width: 100%;
+background: rgba(10, 10, 30, 0.9);
+backdrop-filter: blur(10px);
+padding: 15px 5%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+z-index: 100;
+border-bottom: 1px solid #4a4a8a;
+animation: slideDown 0.6s ease-out;
+box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes slideDown {
+from { transform: translateY(-100%); opacity: 0; }
+to { transform: translateY(0); opacity: 1; }
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.logo img {
+height: 60px;
+filter: drop-shadow(0 0 5px rgba(79, 172, 254, 0.5));
+animation: logoFloat 6s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+0%, 100% { transform: translateY(0px) rotate(0deg); }
+25% { transform: translateY(-3px) rotate(2deg); }
+50% { transform: translateY(0px) rotate(0deg); }
+75% { transform: translateY(-2px) rotate(-2deg); }
+}
+
+.logo h1 {
+font-size: 1.5rem;
+background: linear-gradient(to right, #4facfe, #00f2fe);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+animation: gradientShift 3s ease infinite, textGlow 2s ease-in-out infinite;
+background-size: 200% 200%;
+text-shadow: 0 0 10px rgba(79, 172, 254, 0.3);
+}
+
+@keyframes gradientShift {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+
+@keyframes textGlow {
+0%, 100% { text-shadow: 0 0 10px rgba(79, 172, 254, 0.5); }
+50% { text-shadow: 0 0 20px rgba(0, 242, 254, 0.8), 0 0 30px rgba(79, 172, 254, 0.6); }
+}
+
+nav ul {
+display: flex;
+list-style: none;
+gap: 30px;
+}
+
+nav a {
+color: #a0a0ff;
+text-decoration: none;
+font-weight: 600;
+font-size: 1.1rem;
+transition: all 0.3s ease;
+padding: 5px 10px;
+border-radius: 4px;
+position: relative;
+}
+
+nav a::after {
+content: '';
+position: absolute;
+bottom: -5px;
+left: 0;
+width: 0;
+height: 2px;
+background: linear-gradient(to right, #4facfe, #00f2fe);
+transition: width 0.3s ease;
+}
+
+nav a:hover::after,
+nav a.active::after {
+width: 100%;
+}
+
+nav a:hover, nav a.active {
+color: #ffffff;
+background: rgba(79, 172, 254, 0.2);
+text-shadow: 0 0 10px rgba(79, 172, 254, 0.5);
+transform: translateY(-2px);
+animation: navGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes navGlow {
+0% { box-shadow: 0 0 5px rgba(79, 172, 254, 0.3); }
+100% { box-shadow: 0 0 15px rgba(79, 172, 254, 0.6), 0 0 20px rgba(0, 242, 254, 0.4); }
+}
+
+/* Page container */
+.page {
+display: none;
+padding: 40px 10%;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.page.active {
+display: block;
+animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* Home page - Animated Banner */
+.hero {
+text-align: center;
+padding: 100px 0;
+background: linear-gradient(rgba(10, 10, 30, 0.7), rgba(10, 10, 30, 0.9)),
+url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+background-size: cover;
+background-position: center;
+border-radius: 20px;
+margin-bottom: 50px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+position: relative;
+overflow: hidden;
+animation: floatIn 1s ease-out;
+}
+
+@keyframes floatIn {
+0% { transform: translateY(30px); opacity: 0; }
+100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Floating elements in banner */
+.floating-planet {
+position: absolute;
+border-radius: 50%;
+z-index: 1;
+opacity: 0.8;
+}
+
+.planet-1 {
+width: 80px;
+height: 80px;
+background: radial-gradient(circle, #4facfe, #005f87);
+top: 20%;
+left: 10%;
+animation: float 15s infinite ease-in-out;
+}
+
+.planet-2 {
+width: 60px;
+height: 60px;
+background: radial-gradient(circle, #ff7e5f, #feb47b);
+bottom: 25%;
+right: 15%;
+animation: float 18s infinite ease-in-out reverse;
+}
+
+/* Additional space elements */
+.space-element {
+position: absolute;
+z-index: 1;
+opacity: 0.6;
+}
+
+.asteroid {
+width: 30px;
+height: 20px;
+background: linear-gradient(135deg, #8B4513, #654321);
+border-radius: 50%;
+animation: asteroidMove 25s linear infinite;
+}
+
+.satellite {
+width: 40px;
+height: 15px;
+background: linear-gradient(90deg, #C0C0C0, #A9A9A9);
+border-radius: 8px;
+animation: satelliteOrbit 20s linear infinite;
+}
+
+.comet {
+width: 20px;
+height: 20px;
+background: radial-gradient(circle, #FFD700, #FFA500);
+border-radius: 50%;
+box-shadow: 0 0 20px #FFD700;
+animation: cometTrail 15s linear infinite;
+}
+
+@keyframes asteroidMove {
+0% { transform: translate(-100px, -100px) rotate(0deg); }
+100% { transform: translate(1200px, 800px) rotate(360deg); }
+}
+
+@keyframes satelliteOrbit {
+0% { transform: translate(0, 0) rotate(0deg); }
+25% { transform: translate(200px, -100px) rotate(90deg); }
+50% { transform: translate(400px, 0px) rotate(180deg); }
+75% { transform: translate(200px, 100px) rotate(270deg); }
+100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+@keyframes cometTrail {
+0% { transform: translate(-50px, -50px); opacity: 0; }
+10% { opacity: 1; }
+90% { opacity: 0.8; }
+100% { transform: translate(1200px, 600px); opacity: 0; }
+}
+
+@keyframes float {
+0%, 100% { transform: translate(0, 0); }
+25% { transform: translate(-20px, -30px); }
+50% { transform: translate(20px, -20px); }
+75% { transform: translate(10px, 20px); }
+}
+
+/* Particle system */
+.particles {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: 0;
+pointer-events: none;
+}
+
+.particle {
+position: absolute;
+border-radius: 50%;
+background: rgba(79, 172, 254, 0.7);
+box-shadow: 0 0 10px rgba(79, 172, 254, 0.8);
+animation: particleFloat 15s infinite linear;
+}
+
+@keyframes particleFloat {
+0% {
+transform: translateY(100vh) translateX(0);
+opacity: 0;
+}
+10% { opacity: 1; }
+90% { opacity: 0.8; }
+100% {
+transform: translateY(-100px) translateX(100px);
+opacity: 0;
+}
+}
+
+.hero::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(to bottom, rgba(10, 10, 30, 0.3), rgba(10, 10, 30, 0.8));
+z-index: 1;
+}
+
+.hero-content {
+position: relative;
+z-index: 2;
+max-width: 800px;
+margin: 0 auto;
+}
+
+.hero h2 {
+font-size: 3.5rem;
+margin-bottom: 20px;
+background: linear-gradient(to right, #4facfe, #00f2fe);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+animation: titleGlow 2s ease-in-out infinite alternate, pulseTitle 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+from { text-shadow: 0 0 10px rgba(79, 172, 254, 0.5); }
+to { text-shadow: 0 0 20px rgba(0, 242, 254, 0.8), 0 0 30px rgba(79, 172, 254, 0.6); }
+}
+
+@keyframes pulseTitle {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.02); }
+}
+
+.hero p {
+font-size: 1.4rem;
+max-width: 800px;
+margin: 0 auto 40px;
+line-height: 1.6;
+color: #e0e0ff;
+text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+animation: fadeIn 1.2s ease 0.3s both;
+}
+
+/* Space-themed Button Grid Section */
+.button-grid-section {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 30px;
+padding: 40px 0;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.space-button {
+position: relative;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 30px 20px;
+background: linear-gradient(135deg, rgba(26, 26, 64, 0.8), rgba(10, 10, 43, 0.9));
+color: white;
+font-size: 1.1rem;
+font-weight: 600;
+text-decoration: none;
+border: none;
+border-radius: 20px;
+cursor: pointer;
+transition: all 0.4s ease;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+text-align: center;
+min-height: 180px;
+backdrop-filter: blur(10px);
+overflow: hidden;
+border: 2px solid transparent;
+}
+
+/* Planet-like circular elements inside buttons */
+.space-button::before {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+width: 120px;
+height: 120px;
+border-radius: 50%;
+background: radial-gradient(circle, var(--planet-color), var(--planet-dark));
+opacity: 0.3;
+transform: translate(-50%, -50%);
+z-index: -1;
+transition: all 0.4s ease;
+}
+
+.space-button::after {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: linear-gradient(135deg, var(--glow-color), transparent);
+opacity: 0;
+transition: opacity 0.4s ease;
+z-index: -1;
+}
+
+.space-button:hover::before {
+width: 140px;
+height: 140px;
+opacity: 0.5;
+}
+
+.space-button:hover::after {
+opacity: 0.4;
+}
+
+.space-button:hover {
+transform: translateY(-10px) scale(1.05);
+box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 20px var(--glow-color);
+background: linear-gradient(135deg, rgba(30, 30, 70, 0.9), rgba(15, 15, 50, 0.95));
+animation: buttonGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes buttonGlow {
+0% { box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 20px var(--glow-color); }
+100% { box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 30px var(--glow-color), 0 0 40px rgba(255, 255, 255, 0.2); }
+}
+
+.space-button:active {
+transform: translateY(0) scale(1);
+}
+
+.space-button .emoji {
+font-size: 3.5rem;
+margin-bottom: 15px;
+background: linear-gradient(to right, var(--glow-color), #ffffff);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+display: block;
+text-shadow: 0 0 15px var(--glow-color);
+animation: emojiGlow 2s ease-in-out infinite alternate;
+}
+
+.space-button .title {
+font-size: 1.2rem;
+font-weight: 700;
+text-align: center;
+background: linear-gradient(to right, #ffffff, #e0e0ff);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Individual button styling with space themes */
+.core-concepts {
+--planet-color: #4facfe;
+--planet-dark: #005f87;
+--glow-color: #4facfe;
+}
+
+.life-sciences {
+--planet-color: #ff7e5f;
+--planet-dark: #b3391a;
+--glow-color: #ff7e5f;
+}
+
+.scientific-tech {
+--planet-color: #00f2fe;
+--planet-dark: #008a94;
+--glow-color: #00f2fe;
+}
+
+.environmental {
+--planet-color: #7bdcb5;
+--planet-dark: #2d8a5c;
+--glow-color: #7bdcb5;
+}
+
+.nasa-missions {
+--planet-color: #ff6b6b;
+--planet-dark: #cc3a3a;
+--glow-color: #ff6b6b;
+}
+
+.future-vision {
+--planet-color: #a663cc;
+--planet-dark: #6a3a8c;
+--glow-color: #a663cc;
+}
+
+@keyframes emojiGlow {
+from { text-shadow: 0 0 15px var(--glow-color); }
+to { text-shadow: 0 0 25px var(--glow-color), 0 0 35px var(--glow-color); }
+}
+
+/* Orbital animation for buttons */
+.space-button {
+animation: orbitButton 12s ease-in-out infinite;
+}
+
+.space-button:nth-child(1) { animation-delay: 0s; }
+.space-button:nth-child(2) { animation-delay: 2s; }
+.space-button:nth-child(3) { animation-delay: 4s; }
+.space-button:nth-child(4) { animation-delay: 6s; }
+.space-button:nth-child(5) { animation-delay: 8s; }
+.space-button:nth-child(6) { animation-delay: 10s; }
+
+@keyframes orbitButton {
+0%, 100% { transform: translateY(0px) rotate(0deg); }
+25% { transform: translateY(-8px) rotate(2deg); }
+50% { transform: translateY(0px) rotate(0deg); }
+75% { transform: translateY(-6px) rotate(-2deg); }
+}
+
+/* Contact page - Contact Form */
+.contact-container {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 40px;
+}
+
+.contact-info h2 {
+font-size: 2.5rem;
+margin-bottom: 25px;
+color: #4facfe;
+animation: fadeIn 1s ease 0.2s both, textGlow 2s ease-in-out infinite alternate;
+}
+
+.contact-details {
+margin-top: 30px;
+}
+
+.contact-item {
+display: flex;
+gap: 15px;
+margin-bottom: 25px;
+align-items: flex-start;
+animation: fadeIn 0.8s ease forwards;
+}
+
+.contact-item:nth-child(1) { animation-delay: 0.1s; }
+.contact-item:nth-child(2) { animation-delay: 0.2s; }
+.contact-item:nth-child(3) { animation-delay: 0.3s; }
+
+.contact-icon {
+font-size: 1.5rem;
+color: #4facfe;
+min-width: 30px;
+animation: pulse 2s infinite, rotateIcon 6s linear infinite;
+}
+
+@keyframes pulse {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.1); }
+}
+
+@keyframes rotateIcon {
+0% { transform: rotate(0deg) scale(1); }
+100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Contact Form Styles */
+.contact-form {
+background: linear-gradient(135deg, rgba(26, 26, 64, 0.8), rgba(10, 10, 43, 0.9));
+padding: 30px;
+border-radius: 20px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+backdrop-filter: blur(10px);
+border: 1px solid rgba(79, 172, 254, 0.3);
+animation: formFloat 6s ease-in-out infinite;
+}
+
+@keyframes formFloat {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-5px); }
+}
+
+.contact-form h3 {
+font-size: 1.8rem;
+margin-bottom: 25px;
+color: #4facfe;
+text-align: center;
+background: linear-gradient(to right, #4facfe, #00f2fe);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+.form-group {
+margin-bottom: 20px;
+position: relative;
+}
+
+.form-group label {
+display: block;
+margin-bottom: 8px;
+color: #e0e0ff;
+font-weight: 600;
+font-size: 1rem;
+animation: labelFloat 0.5s ease forwards;
+}
+
+.form-group:nth-child(1) label { animation-delay: 0.1s; }
+.form-group:nth-child(2) label { animation-delay: 0.2s; }
+.form-group:nth-child(3) label { animation-delay: 0.3s; }
+.form-group:nth-child(4) label { animation-delay: 0.4s; }
+
+@keyframes labelFloat {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.form-control {
+width: 100%;
+padding: 14px 16px;
+background: rgba(15, 15, 40, 0.7);
+border: 2px solid rgba(79, 172, 254, 0.3);
+border-radius: 12px;
+color: #e0e0ff;
+font-size: 1rem;
+transition: all 0.3s ease;
+outline: none;
+animation: inputFloat 0.6s ease forwards;
+}
+
+.form-group:nth-child(1) .form-control { animation-delay: 0.2s; }
+.form-group:nth-child(2) .form-control { animation-delay: 0.3s; }
+.form-group:nth-child(3) .form-control { animation-delay: 0.4s; }
+.form-group:nth-child(4) .form-control { animation-delay: 0.5s; }
+
+@keyframes inputFloat {
+from { opacity: 0; transform: translateY(15px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.form-control:focus {
+border-color: #4facfe;
+box-shadow: 0 0 15px rgba(79, 172, 254, 0.4);
+background: rgba(20, 20, 50, 0.8);
+}
+
+.form-control::placeholder {
+color: #8a8abf;
+}
+
+textarea.form-control {
+min-height: 120px;
+resize: vertical;
+}
+
+.submit-btn {
+width: 100%;
+padding: 16px;
+background: linear-gradient(135deg, #4facfe, #00f2fe);
+color: #0b0b2b;
+font-size: 1.1rem;
+font-weight: 700;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+transition: all 0.3s ease;
+text-transform: uppercase;
+letter-spacing: 1px;
+box-shadow: 0 5px 15px rgba(79, 172, 254, 0.3);
+position: relative;
+overflow: hidden;
+animation: btnFloat 0.7s ease forwards;
+}
+
+@keyframes btnFloat {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.submit-btn::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+transition: left 0.5s;
+}
+
+.submit-btn:hover::before {
+left: 100%;
+}
+
+.submit-btn:hover {
+transform: translateY(-3px);
+box-shadow: 0 8px 25px rgba(79, 172, 254, 0.5);
+}
+
+.submit-btn:active {
+transform: translateY(0);
+}
+
+/* Form success/error messages */
+.form-message {
+padding: 15px;
+border-radius: 10px;
+margin-top: 20px;
+text-align: center;
+font-weight: 600;
+display: none;
+animation: messagePop 0.5s ease;
+}
+
+@keyframes messagePop {
+0% { transform: scale(0.8); opacity: 0; }
+100% { transform: scale(1); opacity: 1; }
+}
+
+.form-message.success {
+background: rgba(46, 204, 113, 0.2);
+color: #2ecc71;
+border: 1px solid rgba(46, 204, 113, 0.4);
+display: block;
+}
+
+.form-message.error {
+background: rgba(231, 76, 60, 0.2);
+color: #e74c3c;
+border: 1px solid rgba(231, 76, 60, 0.4);
+display: block;
+}
+
+/* About page */
+.about-content {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 40px;
+align-items: center;
+}
+
+.about-text h2 {
+font-size: 2.5rem;
+margin-bottom: 25px;
+color: #4facfe;
+animation: fadeIn 1s ease 0.2s both, textGlow 2s ease-in-out infinite alternate;
+}
+
+.about-text p {
+margin-bottom: 20px;
+line-height: 1.7;
+animation: fadeIn 1s ease 0.4s both;
+}
+
+.mission-statement {
+background: rgba(30, 30, 60, 0.6);
+padding: 25px;
+border-radius: 15px;
+border-left: 4px solid #00f2fe;
+margin-top: 30px;
+animation: fadeIn 1s ease 0.6s both;
+position: relative;
+}
+
+.mission-statement::after {
+content: '';
+position: absolute;
+top: 0;
+left: -4px;
+width: 4px;
+height: 100%;
+background: linear-gradient(to bottom, #4facfe, #00f2fe);
+animation: missionGlow 2s infinite alternate;
+}
+
+@keyframes missionGlow {
+from { box-shadow: 0 0 5px #4facfe; }
+to { box-shadow: 0 0 15px #00f2fe, 0 0 20px #4facfe; }
+}
+
+/* Animated space image container */
+.about-image-container {
+position: relative;
+border-radius: 20px;
+overflow: hidden;
+box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+background: linear-gradient(135deg, #1a1a40, #0b0b2b);
+border: 2px solid rgba(79, 172, 254, 0.3);
+animation: containerFloat 8s ease-in-out infinite;
+}
+
+@keyframes containerFloat {
+0%, 100% { transform: translateY(0px) rotate(0deg); }
+25% { transform: translateY(-10px) rotate(1deg); }
+50% { transform: translateY(0px) rotate(0deg); }
+75% { transform: translateY(-8px) rotate(-1deg); }
+}
+
+.space-image {
+width: 100%;
+height: 400px;
+background: linear-gradient(135deg, #0b0b2b, #1a1a40);
+position: relative;
+overflow: hidden;
+}
+
+/* Animated space elements in about image */
+.about-planet {
+position: absolute;
+border-radius: 50%;
+z-index: 2;
+}
+
+.about-planet-1 {
+width: 60px;
+height: 60px;
+background: radial-gradient(circle, #4facfe, #005f87);
+top: 20%;
+left: 20%;
+animation: aboutPlanetOrbit 20s linear infinite;
+}
+
+.about-planet-2 {
+width: 40px;
+height: 40px;
+background: radial-gradient(circle, #ff7e5f, #b3391a);
+top: 60%;
+right: 25%;
+animation: aboutPlanetOrbit 25s linear infinite reverse;
+}
+
+.about-planet-3 {
+width: 30px;
+height: 30px;
+background: radial-gradient(circle, #00f2fe, #008a94);
+bottom: 30%;
+left: 30%;
+animation: aboutPlanetOrbit 18s linear infinite;
+}
+
+@keyframes aboutPlanetOrbit {
+0% { transform: translate(0, 0) rotate(0deg); }
+25% { transform: translate(50px, -30px) rotate(90deg); }
+50% { transform: translate(100px, 0px) rotate(180deg); }
+75% { transform: translate(50px, 30px) rotate(270deg); }
+100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+/* Space station element */
+.space-station {
+position: absolute;
+width: 80px;
+height: 20px;
+background: linear-gradient(90deg, #C0C0C0, #A9A9A9);
+border-radius: 10px;
+top: 40%;
+right: 40%;
+animation: stationOrbit 30s linear infinite;
+z-index: 2;
+}
+
+@keyframes stationOrbit {
+0% { transform: translate(0, 0) rotate(0deg); }
+25% { transform: translate(-60px, -40px) rotate(90deg); }
+50% { transform: translate(-120px, 0px) rotate(180deg); }
+75% { transform: translate(-60px, 40px) rotate(270deg); }
+100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+/* Nebula background in about image */
+.nebula-bg {
+position: absolute;
+width: 200px;
+height: 150px;
+background: radial-gradient(ellipse, rgba(79, 172, 254, 0.3), transparent 70%);
+top: 10%;
+right: 10%;
+animation: nebulaPulse 6s ease-in-out infinite;
+z-index: 1;
+}
+
+.nebula-bg-2 {
+position: absolute;
+width: 180px;
+height: 120px;
+background: radial-gradient(ellipse, rgba(0, 242, 254, 0.2), transparent 70%);
+bottom: 15%;
+left: 15%;
+animation: nebulaPulse 8s ease-in-out infinite reverse;
+z-index: 1;
+}
+
+@keyframes nebulaPulse {
+0%, 100% { opacity: 0.3; transform: scale(1); }
+50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+/* Stars in about image */
+.about-star {
+position: absolute;
+background: white;
+border-radius: 50%;
+z-index: 1;
+animation: aboutStarTwinkle var(--duration, 4s) infinite ease-in-out;
+}
+
+/* Content Modal */
+.modal-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.8);
+backdrop-filter: blur(10px);
+display: flex;
+justify-content: center;
+align-items: center;
+z-index: 1000;
+opacity: 0;
+visibility: hidden;
+transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+opacity: 1;
+visibility: visible;
+}
+
+.modal-content {
+background: linear-gradient(135deg, #1a1a40, #0b0b2b);
+border-radius: 20px;
+max-width: 90%;
+max-height: 90vh;
+overflow-y: auto;
+padding: 30px;
+box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+border: 1px solid rgba(79, 172, 254, 0.3);
+position: relative;
+transform: translateY(20px) scale(0.95);
+transition: transform 0.3s ease;
+animation: modalGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes modalGlow {
+0% { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+100% { box-shadow: 0 20px 50px rgba(79, 172, 254, 0.3), 0 0 30px rgba(0, 242, 254, 0.2); }
+}
+
+.modal-overlay.active .modal-content {
+transform: translateY(0) scale(1);
+animation: modalContentFloat 0.5s ease;
+}
+
+@keyframes modalContentFloat {
+0% { transform: scale(0.9); opacity: 0; }
+100% { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+padding-bottom: 15px;
+border-bottom: 2px solid rgba(79, 172, 254, 0.3);
+}
+
+.modal-title {
+font-size: 2rem;
+background: linear-gradient(to right, #4facfe, #00f2fe);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+font-weight: 700;
+animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+.close-modal {
+background: rgba(255, 255, 255, 0.1);
+border: 1px solid rgba(255, 255, 255, 0.2);
+color: #e0e0ff;
+width: 40px;
+height: 40px;
+border-radius: 50%;
+cursor: pointer;
+font-size: 1.2rem;
+display: flex;
+justify-content: center;
+align-items: center;
+transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+background: rgba(79, 172, 254, 0.3);
+transform: scale(1.1) rotate(90deg);
+animation: closeModalGlow 0.5s ease infinite alternate;
+}
+
+@keyframes closeModalGlow {
+0% { box-shadow: 0 0 5px rgba(79, 172, 254, 0.3); }
+100% { box-shadow: 0 0 10px rgba(79, 172, 254, 0.6); }
+}
+
+.modal-body {
+line-height: 1.8;
+font-size: 1.1rem;
+}
+
+.modal-body h3 {
+color: #4facfe;
+margin: 20px 0 15px 0;
+font-size: 1.5rem;
+background: linear-gradient(to right, #4facfe, #00f2fe);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+.modal-body p {
+margin-bottom: 15px;
+color: #e0e0ff;
+animation: paragraphFade 0.5s ease forwards;
+}
+
+.modal-body p:nth-child(1) { animation-delay: 0.1s; }
+.modal-body p:nth-child(2) { animation-delay: 0.2s; }
+.modal-body p:nth-child(3) { animation-delay: 0.3s; }
+.modal-body p:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes paragraphFade {
+from { opacity: 0; transform: translateX(-20px); }
+to { opacity: 1; transform: translateX(0); }
+}
+
+.modal-body ul {
+margin-left: 20px;
+margin-bottom: 20px;
+color: #e0e0ff;
+}
+
+.modal-body li {
+margin-bottom: 10px;
+position: relative;
+animation: listItemSlide 0.5s ease forwards;
+}
+
+.modal-body li:nth-child(1) { animation-delay: 0.1s; }
+.modal-body li:nth-child(2) { animation-delay: 0.2s; }
+.modal-body li:nth-child(3) { animation-delay: 0.3s; }
+.modal-body li:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes listItemSlide {
+from { opacity: 0; transform: translateX(-20px); }
+to { opacity: 1; transform: translateX(0); }
+}
+
+.modal-body li::before {
+content: "•";
+color: #4facfe;
+font-weight: bold;
+position: absolute;
+left: -20px;
+}
+
+.timeline-item {
+margin-bottom: 25px;
+padding-left: 20px;
+border-left: 2px solid rgba(79, 172, 254, 0.3);
+padding-top: 10px;
+}
+
+.timeline-year {
+color: #4facfe;
+font-weight: bold;
+margin-bottom: 8px;
+font-size: 1.2rem;
+}
+
+/* Footer */
+footer {
+text-align: center;
+padding: 30px;
+margin-top: 50px;
+border-top: 1px solid #4a4a8a;
+color: #a0a0ff;
+animation: fadeIn 1s ease 0.5s both;
+position: relative;
+overflow: hidden;
+}
+
+footer::after {
+content: '';
+position: absolute;
+top: -1px;
+left: 0;
+width: 100%;
+height: 1px;
+background: linear-gradient(to right, transparent, #4facfe, #00f2fe, transparent);
+animation: footerGlow 3s infinite;
+}
+
+@keyframes footerGlow {
+0%, 100% { opacity: 0.3; }
+50% { opacity: 1; }
+}
+
+/* Moving stars in footer */
+.footer-stars {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+}
+
+.footer-star {
+position: absolute;
+width: 2px;
+height: 2px;
+background: white;
+border-radius: 50%;
+animation: moveStar 10s linear infinite;
+}
+
+@keyframes moveStar {
+from { transform: translateX(-10px); opacity: 0; }
+10% { opacity: 1; }
+90% { opacity: 1; }
+to { transform: translateX(100vw); opacity: 0; }
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+position: fixed;
+top: 0;
+left: 0;
+height: 4px;
+background: linear-gradient(to right, #4facfe, #00f2fe);
+z-index: 1000;
+width: 0%;
+transition: width 0.1s;
+box-shadow: 0 0 10px rgba(79, 172, 254, 0.5);
+}
+
+/* Additional animations for page elements */
+.page-element {
+opacity: 0;
+transform: translateY(30px);
+animation: slideUp 0.8s ease forwards;
+}
+
+.page-element:nth-child(1) { animation-delay: 0.1s; }
+.page-element:nth-child(2) { animation-delay: 0.2s; }
+.page-element:nth-child(3) { animation-delay: 0.3s; }
+.page-element:nth-child(4) { animation-delay: 0.4s; }
+.page-element:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes slideUp {
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* Space-themed background elements */
+.space-bg-element {
+position: fixed;
+z-index: -1;
+opacity: 0.1;
+}
+
+.galaxy {
+width: 300px;
+height: 300px;
+background: radial-gradient(circle, rgba(79, 172, 254, 0.3), transparent 70%);
+border-radius: 50%;
+top: 20%;
+right: 10%;
+animation: galaxyRotate 40s linear infinite;
+}
+
+.nebula {
+width: 400px;
+height: 200px;
+background: radial-gradient(ellipse, rgba(0, 242, 254, 0.2), transparent 80%);
+top: 60%;
+left: 5%;
+animation: nebulaPulse 8s ease-in-out infinite;
+}
+
+@keyframes galaxyRotate {
+from { transform: rotate(0deg); }
+to { transform: rotate(360deg); }
+}
+
+@keyframes nebulaPulse {
+0%, 100% { opacity: 0.1; transform: scale(1); }
+50% { opacity: 0.2; transform: scale(1.1); }
+}
+
+/* Micro-interactions for all interactive elements */
+*:hover {
+transition: transform 0.2s ease;
+}
+
+/* Page transition effects */
+.page {
+opacity: 0;
+transform: scale(0.95);
+animation: pageEnter 0.6s ease forwards;
+}
+
+.page.active {
+opacity: 1;
+transform: scale(1);
+}
+
+@keyframes pageEnter {
+to {
+opacity: 1;
+transform: scale(1);
+}
+}
+
+/* Loading animation for page content */
+.loading-content {
+position: relative;
+}
+
+.loading-content::after {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(79, 172, 254, 0.1), transparent);
+transform: translateX(-100%);
+animation: loadingShine 1.5s ease-in-out infinite;
+}
+
+@keyframes loadingShine {
+to {
+transform: translateX(100%);
+}
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+.about-content,
+.contact-container {
+grid-template-columns: 1fr;
+}
+
+.hero h2 {
+font-size: 2.5rem;
+}
+
+.hero {
+padding: 60px 20px;
+}
+
+.button-grid-section {
+grid-template-columns: 1fr;
+padding: 20px 0;
+}
+
+.space-button {
+min-height: 160px;
+padding: 25px 15px;
+font-size: 1rem;
+}
+
+.space-button .emoji {
+font-size: 2.5rem;
+}
+
+.modal-content {
+padding: 20px;
+font-size: 0.9rem;
+}
+
+.modal-title {
+font-size: 1.5rem;
+}
+
+.contact-form {
+padding: 20px;
+}
+
+.form-control {
+padding: 12px 14px;
+}
+
+.submit-btn {
+padding: 14px;
+}
+
+.about-image-container {
+height: 300px;
+}
+
+.space-image {
+height: 300px;
+}
+
+nav ul {
+gap: 15px;
+}
+
+/* Disable floating planets on mobile */
+.floating-planet,
+.space-element,
+.about-planet,
+.space-station {
+display: none;
+}
+
+.particles {
+display: none;
+}
+
+/* Disable some animations on mobile for performance */
+.space-button,
+.about-image-container,
+.contact-form {
+animation: none !important;
+}
+}
+</style></head>
+<body>
+<!-- Scroll progress bar -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Space background elements -->
+<div class="space-bg-element galaxy"></div>
+<div class="space-bg-element nebula"></div>
+
+<!-- Animated stars background -->
+<div class="stars" id="stars"></div>
+<div class="constellation" id="constellation"></div>
+
+<!-- Space elements in hero section -->
+<div class="hero">
+<div class="space-element asteroid" style="top: 30%; left: 20%;"></div>
+<div class="space-element satellite" style="top: 40%; right: 25%;"></div>
+<div class="space-element comet" style="bottom: 40%; left: 15%;"></div>
+<div class="floating-planet planet-1"></div>
+<div class="floating-planet planet-2"></div>
+<div class="particles" id="particles"></div>
+
+<div class="hero-content">
+<h2>Explore Space Biology</h2>
+<p>Discover the wonders of biological research in space with cutting-edge data, stunning imagery, and scientific breakthroughs.</p>
+</div>
+</div>
+
+<!-- Header with Navigation -->
+<header>
+<div class="logo">
+<!-- Space Biology Data Logo -->
+<img src="/space biology logo.png" alt="Space Biology Data Logo">
+<h1>Space Biology Data</h1>
+</div>
+<nav>
+<ul>
+<li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+<li><a href="#" class="nav-link" data-page="about">About</a></li>
+<li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- Home Page -->
+<section id="home" class="page active">
+<div class="button-grid-section">
+<button class="space-button core-concepts" data-content="core-concepts">
+<span class="emoji">📚</span>
+<span class="title">Core Concepts</span>
+</button>
+<button class="space-button life-sciences" data-content="life-sciences">
+<span class="emoji">🧬</span>
+<span class="title">Life Sciences in Space</span>
+</button>
+<button class="space-button scientific-tech" data-content="scientific-tech">
+<span class="emoji">🔬</span>
+<span class="title">Scientific & Technological Aspects</span>
+</button>
+<button class="space-button environmental" data-content="environmental">
+<span class="emoji">🌍</span>
+<span class="title">Environmental and Mission Impact</span>
+</button>
+<button class="space-button nasa-missions" data-content="nasa-missions">
+<span class="emoji">🚀</span>
+<span class="title">NASA Missions and Projects</span>
+</button>
+<button class="space-button future-vision" data-content="future-vision">
+<span class="emoji">🔭</span>
+<span class="title">Future and Vision</span>
+</button>
+</div>
+</section>
+
+<!-- Modal Overlay -->
+<div class="modal-overlay" id="modalOverlay">
+<div class="modal-content">
+<div class="modal-header">
+<h2 class="modal-title" id="modalTitle">Core Concepts</h2>
+<button class="close-modal" id="closeModal">×</button>
+</div>
+<div class="modal-body" id="modalBody">
+<!-- Content will be injected here -->
+</div>
+</div>
+</div>
+
+<!-- About Page -->
+<section id="about" class="page">
+<div class="about-content">
+<div class="about-text">
+<h2 class="page-element">Our Mission</h2>
+<p class="page-element">Space Biology Data is dedicated to advancing our understanding of how living organisms respond to space environments. We collect, analyze, and share biological data from space missions to support scientific discovery and future space exploration.</p>
+
+<p class="page-element">Since the early days of space exploration, scientists have studied how microgravity, radiation, and other space conditions affect living organisms. Our platform provides access to this critical data for researchers, educators, and space enthusiasts worldwide.</p>
+
+<div class="mission-statement page-element">
+<p>"To advance biological science in space for the benefit of humanity and future exploration."</p>
+</div>
+</div>
+
+<div class="about-image-container page-element">
+<div class="space-image">
+<!-- Animated space elements -->
+<div class="nebula-bg"></div>
+<div class="nebula-bg-2"></div>
+<div class="about-planet about-planet-1"></div>
+<div class="about-planet about-planet-2"></div>
+<div class="about-planet about-planet-3"></div>
+<div class="space-station"></div>
+<!-- Stars in about image -->
+<div class="about-star" style="top: 15%; left: 10%; width: 2px; height: 2px; --duration: 3s;"></div>
+<div class="about-star" style="top: 25%; left: 80%; width: 1px; height: 1px; --duration: 5s;"></div>
+<div class="about-star" style="top: 70%; left: 20%; width: 3px; height: 3px; --duration: 4s;"></div>
+<div class="about-star" style="top: 85%; left: 75%; width: 2px; height: 2px; --duration: 6s;"></div>
+<div class="about-star" style="top: 45%; left: 50%; width: 1px; height: 1px; --duration: 3.5s;"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact Page -->
+<section id="contact" class="page">
+<div class="contact-container">
+<div class="contact-info">
+<h2 class="page-element">Get in Touch</h2>
+<p class="page-element">Have questions about space biology data or want to collaborate? Reach out to our team!</p>
+
+<div class="contact-details">
+<div class="contact-item page-element">
+<div class="contact-icon">📍</div>
+<div>
+<h3>Research Center</h3>
+<p>Space Biology Data Lab, Houston, TX 77058</p>
+</div>
+</div>
+
+<div class="contact-item page-element">
+<div class="contact-icon">📞</div>
+<div>
+<h3>Phone</h3>
+<p>+1 (281) 483-0000</p>
+</div>
+</div>
+
+<div class="contact-item page-element">
+<div class="contact-icon">✉️</div>
+<div>
+<h3>Email</h3>
+<p>research@spacebiologydata.gov</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contact-form">
+<h3>Send us a Message</h3>
+<form id="contactForm">
+<div class="form-group">
+<label for="name">Full Name</label>
+<input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+</div>
+<div class="form-group">
+<label for="email">Email Address</label>
+<input type="email" id="email" class="form-control" placeholder="Enter your email address" required>
+</div>
+<div class="form-group">
+<label for="subject">Subject</label>
+<input type="text" id="subject" class="form-control" placeholder="What is this regarding?" required>
+</div>
+<div class="form-group">
+<label for="message">Message</label>
+<textarea id="message" class="form-control" placeholder="Type your message here..." required></textarea>
+</div>
+<button type="submit" class="submit-btn">Send Message</button>
+<div class="form-message" id="formMessage"></div>
+</form>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-stars" id="footerStars"></div>
+<p>&copy; 2023 Space Biology Data. This is a demonstration project. Not affiliated with NASA.</p>
+</footer>
+
+<script>
+// Content data for each button
+const contentData = {
+"core-concepts": {
+title: "Core Concepts",
+content: `
+<h3>🧬 Definition of Space Biology</h3>
+<p>Space Biology is the study of how living organisms — including humans, animals, plants, and microorganisms — respond, adapt, and survive in the conditions of outer space.</p>
+<p>It explores the effects of microgravity, radiation, isolation, and space environments on biological systems.</p>
+
+<h3>🚀 Scope of Space Biology</h3>
+<p>The scope of space biology is very broad and includes:</p>
+<ul>
+<li><strong>Human Health in Space:</strong> Studying how space travel affects astronauts' bodies — muscles, bones, heart, brain, and immunity.</li>
+<li><strong>Plant Growth in Space:</strong> Learning how to grow food in microgravity for long missions to the Moon or Mars.</li>
+<li><strong>Microbial Research:</strong> Understanding how bacteria and other microorganisms behave and mutate in space.</li>
+<li><strong>Cell and Molecular Studies:</strong> Observing how cells and molecules function differently in space environments.</li>
+</ul>
+`
+},
+"life-sciences": {
+title: "Life Sciences in Space",
+content: `
+<h3>🔬 Human Physiology in Microgravity</h3>
+<p>In the absence of gravity, the human body undergoes significant changes. Astronauts experience muscle atrophy, bone density loss, cardiovascular deconditioning, and fluid shifts that affect vision and intracranial pressure.</p>
+
+<h3>🌱 Plant Biology in Space</h3>
+<p>Plants grown in space show altered growth patterns, gene expression, and metabolic processes. Understanding these changes is crucial for developing sustainable life support systems for long-duration missions.</p>
+
+<h3>🦠 Microbial Behavior in Space</h3>
+<p>Microorganisms in space often exhibit increased virulence, antibiotic resistance, and mutation rates. This poses both challenges for astronaut health and opportunities for biotechnology applications.</p>
+
+<h3>🧫 Cellular and Molecular Responses</h3>
+<p>At the cellular level, spaceflight affects DNA repair mechanisms, gene expression, protein synthesis, and cell signaling pathways. These fundamental changes help us understand the basic principles of life in extreme environments.</p>
+`
+},
+"scientific-tech": {
+title: "Scientific & Technological Aspects",
+content: `
+<h3>🧪 Advanced Research Platforms</h3>
+<p>Space biology research utilizes sophisticated platforms including the International Space Station (ISS), specialized spacecraft, and ground-based analog facilities that simulate space conditions.</p>
+
+<h3>🧬 Genomic and Proteomic Technologies</h3>
+<p>Modern space biology employs cutting-edge technologies like next-generation sequencing, mass spectrometry, and single-cell analysis to understand molecular changes in space.</p>
+
+<h3>🤖 Automation and AI Integration</h3>
+<p>Artificial intelligence and machine learning are increasingly used to analyze complex biological data from space missions, enabling real-time monitoring and predictive modeling of biological responses.</p>
+
+<h3>🖨️ 3D Bioprinting and Tissue Engineering</h3>
+<p>Emerging technologies like 3D bioprinting allow for the creation of human tissues and organs in space, which could revolutionize medical care during deep space missions.</p>
+`
+},
+"environmental": {
+title: "Environmental and Mission Impact",
+content: `
+<h3>🌍 Space Environment Challenges</h3>
+<p>The space environment presents unique challenges including microgravity, cosmic radiation, extreme temperatures, vacuum conditions, and isolation that significantly impact biological systems.</p>
+
+<h3>🛰️ Mission Duration Effects</h3>
+<p>Longer missions amplify the biological effects of spaceflight. Understanding the cumulative impact of extended exposure is critical for missions to Mars and beyond.</p>
+
+<h3>🔄 Closed-Loop Life Support Systems</h3>
+<p>Biological research contributes to developing regenerative life support systems that recycle air, water, and waste using plants, algae, and microorganisms to create sustainable habitats.</p>
+
+<h3>⚠️ Planetary Protection Considerations</h3>
+<p>Space biology research must consider planetary protection protocols to prevent contamination of other celestial bodies and protect Earth from potential extraterrestrial biological materials.</p>
+`
+},
+"nasa-missions": {
+title: "NASA Missions and Projects",
+content: `
+<h3>🛰️ International Space Station (ISS)</h3>
+<p>The ISS serves as the primary platform for space biology research, hosting numerous experiments on human health, plant growth, microbial behavior, and fundamental biological processes.</p>
+
+<h3>🚀 Artemis Program</h3>
+<p>NASA's Artemis program aims to return humans to the Moon and includes extensive biological research to prepare for sustainable lunar presence and eventual Mars missions.</p>
+
+<h3>🔬 Commercial Crew and Cargo</h3>
+<p>Partnerships with commercial companies like SpaceX and Boeing have expanded access to space for biological research through regular cargo and crew transportation services.</p>
+
+<h3>🌱 Veggie and Advanced Plant Habitat</h3>
+<p>These specialized plant growth facilities on the ISS have successfully grown various crops including lettuce, radishes, and peppers, demonstrating the feasibility of space agriculture.</p>
+`
+},
+"future-vision": {
+title: "Future and Vision",
+content: `
+<h3>🌕 Lunar and Martian Habitats</h3>
+<p>Future space biology research will focus on establishing sustainable biological systems for permanent human settlements on the Moon and Mars, including advanced agriculture and bioregenerative life support.</p>
+
+<h3>🧬 Personalized Space Medicine</h3>
+<p>Advances in genomics and precision medicine will enable personalized healthcare solutions for astronauts, tailored to their individual genetic makeup and health profiles.</p>
+
+<h3>🚀 Deep Space Exploration</h3>
+<p>As humanity ventures beyond Earth's protective magnetosphere, space biology will play a crucial role in understanding and mitigating the effects of deep space radiation and prolonged isolation.</p>
+
+<h3>🌍 Earth Applications</h3>
+<p>Discoveries from space biology research have significant applications on Earth, including advances in medicine, agriculture, environmental monitoring, and biotechnology.</p>
+`
+}
+};
+
+// Create animated stars
+function createStars() {
+const starsContainer = document.getElementById('stars');
+const starCount = 200;
+
+for (let i = 0; i < starCount; i++) {
+const star = document.createElement('div');
+star.classList.add('star');
+
+// Random position
+const x = Math.random() * 100;
+const y = Math.random() * 100;
+star.style.left = `${x}%`;
+star.style.top = `${y}%`;
+
+// Random size (0.5px to 3px)
+const size = Math.random() * 2.5 + 0.5;
+star.style.width = `${size}px`;
+star.style.height = `${size}px`;
+
+// Random opacity
+const opacity = Math.random() * 0.8 + 0.2;
+star.style.setProperty('--opacity', opacity);
+
+// Random animation duration (2s to 10s)
+const duration = Math.random() * 8 + 2;
+star.style.setProperty('--duration', `${duration}s`);
+
+// Random animation delay
+star.style.animationDelay = `${Math.random() * 5}s`;
+
+starsContainer.appendChild(star);
+}
+}
+
+// Create constellation lines
+function createConstellations() {
+const constellationContainer = document.getElementById('constellation');
+const stars = document.querySelectorAll('.star');
+const starPositions = [];
+
+// Get star positions
+stars.forEach(star => {
+const rect = star.getBoundingClientRect();
+starPositions.push({
+x: rect.left + rect.width / 2,
+y: rect.top + rect.height / 2
+});
+});
+
+// Create lines between random stars
+const lineCount = 30;
+for (let i = 0; i < lineCount; i++) {
+const star1 = starPositions[Math.floor(Math.random() * starPositions.length)];
+const star2 = starPositions[Math.floor(Math.random() * starPositions.length)];
+
+if (star1 && star2 && star1 !== star2) {
+const line = document.createElement('div');
+line.classList.add('constellation-line');
+
+const dx = star2.x - star1.x;
+const dy = star2.y - star1.y;
+const length = Math.sqrt(dx * dx + dy * dy);
+const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+
+line.style.width = `${length}px`;
+line.style.left = `${star1.x}px`;
+line.style.top = `${star1.y}px`;
+line.style.transform = `rotate(${angle}deg)`;
+line.style.transformOrigin = '0 0';
+
+constellationContainer.appendChild(line);
+}
+}
+}
+
+// Create floating particles
+function createParticles() {
+const particlesContainer = document.getElementById('particles');
+const particleCount = 50;
+
+for (let i = 0; i < particleCount; i++) {
+const particle = document.createElement('div');
+particle.classList.add('particle');
+
+// Random size
+const size = Math.random() * 10 + 2;
+particle.style.width = `${size}px`;
+particle.style.height = `${size}px`;
+
+// Random position
+const x = Math.random() * 100;
+particle.style.left = `${x}%`;
+
+// Random animation duration (10s to 25s)
+const duration = Math.random() * 15 + 10;
+particle.style.animationDuration = `${duration}s`;
+
+// Random delay
+particle.style.animationDelay = `${Math.random() * 5}s`;
+
+// Random color
+const colors = [
+'rgba(79, 172, 254, 0.7)',
+'rgba(0, 242, 254, 0.7)',
+'rgba(126, 92, 206, 0.7)',
+'rgba(255, 215, 0, 0.7)',
+'rgba(255, 140, 0, 0.7)'
+];
+const color = colors[Math.floor(Math.random() * colors.length)];
+particle.style.background = color;
+particle.style.boxShadow = `0 0 10px ${color}`;
+
+particlesContainer.appendChild(particle);
+}
+}
+
+// Create footer stars
+function createFooterStars() {
+const footerStarsContainer = document.getElementById('footerStars');
+const starCount = 20;
+
+for (let i = 0; i < starCount; i++) {
+const star = document.createElement('div');
+star.classList.add('footer-star');
+
+// Random position
+const y = Math.random() * 100;
+star.style.top = `${y}%`;
+
+// Random size
+const size = Math.random() * 3 + 1;
+star.style.width = `${size}px`;
+star.style.height = `${size}px`;
+
+// Random animation duration (8s to 20s)
+const duration = Math.random() * 12 + 8;
+star.style.animationDuration = `${duration}s`;
+
+// Random delay
+star.style.animationDelay = `${Math.random() * 5}s`;
+
+footerStarsContainer.appendChild(star);
+}
+}
+
+// Scroll progress bar
+function updateScrollProgress() {
+const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+const scrollPercent = (scrollTop / scrollHeight) * 100;
+document.getElementById('scrollProgress').style.width = `${scrollPercent}%`;
+}
+
+// Page navigation
+document.querySelectorAll('.nav-link').forEach(link => {
+link.addEventListener('click', function(e) {
+e.preventDefault();
+
+// Remove active class from all links and pages
+document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+// Add active class to clicked link
+this.classList.add('active');
+
+// Show corresponding page
+const pageId = this.getAttribute('data-page');
+document.getElementById(pageId).classList.add('active');
+
+// Reset animations for page elements
+const pageElements = document.querySelectorAll(`#${pageId} .page-element`);
+pageElements.forEach(el => {
+el.style.animation = 'none';
+setTimeout(() => {
+el.style.animation = '';
+}, 10);
+});
+
+// Scroll to top
+window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+});
+
+// Modal functionality
+const modalOverlay = document.getElementById('modalOverlay');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+const closeModal = document.getElementById('closeModal');
+
+// Button click handlers
+document.querySelectorAll('.space-button').forEach(btn => {
+btn.addEventListener('click', function() {
+const contentKey = this.getAttribute('data-content');
+const content = contentData[contentKey];
+
+if (content) {
+modalTitle.textContent = content.title;
+modalBody.innerHTML = content.content;
+modalOverlay.classList.add('active');
+document.body.style.overflow = 'hidden';
+}
+});
+});
+
+// Close modal
+closeModal.addEventListener('click', () => {
+modalOverlay.classList.remove('active');
+document.body.style.overflow = 'auto';
+});
+
+modalOverlay.addEventListener('click', (e) => {
+if (e.target === modalOverlay) {
+modalOverlay.classList.remove('active');
+document.body.style.overflow = 'auto';
+}
+});
+
+// Contact form submission
+const contactForm = document.getElementById('contactForm');
+const formMessage = document.getElementById('formMessage');
+
+contactForm.addEventListener('submit', function(e) {
+e.preventDefault();
+    
+// Get form values
+const name = document.getElementById('name').value;
+const email = document.getElementById('email').value;
+const subject = document.getElementById('subject').value;
+const message = document.getElementById('message').value;
+
+// Simple validation
+if (name && email && subject && message) {
+// In a real application, this would send to a server
+// For demo purposes, show success message
+formMessage.textContent = 'Thank you for your message! We\'ll get back to you soon.';
+formMessage.className = 'form-message success';
+    
+// Reset form
+contactForm.reset();
+    
+// Hide message after 5 seconds
+setTimeout(() => {
+formMessage.style.display = 'none';
+}, 5000);
+} else {
+formMessage.textContent = 'Please fill in all required fields.';
+formMessage.className = 'form-message error';
+formMessage.style.display = 'block';
+}
+});
+
+// Initialize on load
+window.addEventListener('load', () => {
+createStars();
+createParticles();
+createFooterStars();
+// Delay constellation creation to ensure stars are positioned
+setTimeout(createConstellations, 100);
+});
+
+// Update scroll progress
+window.addEventListener('scroll', updateScrollProgress);
+</script>
+
+
+
+// the chatbat is here
+
+
+
+
+
+
+<script type="text/javascript">
+    (function(d, m){
+        var kommunicateSettings = 
+            {"appId":"3840136f6c0b6640c6b8b548c03fec56c","popupWidget":true,"automaticChatOpenOnNavigation":true};
+        var s = document.createElement("script"); s.type = "text/javascript"; s.async = true;
+        s.src = "https://widget.kommunicate.io/v2/kommunicate.app";
+        var h = document.getElementsByTagName("head")[0]; h.appendChild(s);
+        window.kommunicate = m; m._globals = kommunicateSettings;
+    })(document, window.kommunicate || {});
+/* NOTE : Use web server to view HTML files as real-time update will not work if you directly open the HTML file in the browser. */
+</script>
+
+
+
+
+</body>
+</html>
